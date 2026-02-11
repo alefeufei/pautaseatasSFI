@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pautas e Atas</title>
+    <meta
+      name="description"
+      content="Pautas e Atas - Câmara Municipal de São Francisco de Itabapoana"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ===== SCOPED STYLES: tudo dentro de #pautas-atas-app ===== */
+      #pautas-atas-app {
+        --pa-primary: #0d6efd;
+        --pa-primary-dark: #0a58ca;
+        --pa-bg-card: #ffffff;
+        --pa-text-primary: #1a1a2e;
+        --pa-text-secondary: #6c757d;
+        --pa-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+        --pa-radius: 12px;
+
+        font-family: "Inter", sans-serif !important;
+        color: var(--pa-text-primary) !important;
+        max-width: 1200px !important;
+        margin: 0 auto !important;
+        padding: 1.5rem !important;
+        box-sizing: border-box !important;
+        line-height: 1.5 !important;
+      }
+
+      #pautas-atas-app *,
+      #pautas-atas-app *::before,
+      #pautas-atas-app *::after {
+        box-sizing: border-box !important;
+      }
+
+      /* Tabs wrapper */
+      #pautas-atas-app .nav-tabs-wrapper {
+        background: var(--pa-bg-card) !important;
+        border-radius: var(--pa-radius) !important;
+        box-shadow: var(--pa-shadow-sm) !important;
+        padding: 0.5rem !important;
+        margin-bottom: 1.5rem !important;
+      }
+
+      #pautas-atas-app .nav-tabs {
+        border: none !important;
+        gap: 0.25rem !important;
+        display: flex !important;
+        flex-wrap: wrap !important;
+        list-style: none !important;
+        padding-left: 0 !important;
+        margin-bottom: 0 !important;
+      }
+
+      #pautas-atas-app .nav-tabs .nav-item {
+        list-style: none !important;
+      }
+
+      #pautas-atas-app .nav-tabs .nav-link {
+        border: none !important;
+        border-radius: 8px !important;
+        padding: 0.65rem 1.5rem !important;
+        font-weight: 600 !important;
+        font-size: 0.95rem !important;
+        color: var(--pa-text-secondary) !important;
+        transition: all 0.3s ease !important;
+        position: relative !important;
+        background: transparent !important;
+        cursor: pointer !important;
+        text-decoration: none !important;
+        display: inline-block !important;
+      }
+
+      #pautas-atas-app .nav-tabs .nav-link:hover {
+        color: var(--pa-primary) !important;
+        background: rgba(13, 110, 253, 0.08) !important;
+      }
+
+      #pautas-atas-app .nav-tabs .nav-link.active {
+        color: #ffffff !important;
+        background: linear-gradient(135deg, #0d6efd, #0a58ca) !important;
+        box-shadow: 0 2px 8px rgba(13, 110, 253, 0.35) !important;
+      }
+
+      /* Tab content wrapper */
+      #pautas-atas-app .tab-content-wrapper {
+        background: var(--pa-bg-card) !important;
+        border-radius: var(--pa-radius) !important;
+        box-shadow: var(--pa-shadow-sm) !important;
+        overflow: hidden !important;
+        min-height: 600px !important;
+      }
+
+      #pautas-atas-app .tab-pane {
+        animation: paFadeIn 0.4s ease !important;
+      }
+
+      @keyframes paFadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Iframe */
+      #pautas-atas-app .iframe-container {
+        position: relative !important;
+        width: 100% !important;
+        min-height: 80vh !important;
+      }
+
+      #pautas-atas-app .iframe-container iframe {
+        width: 100% !important;
+        height: 80vh !important;
+        border: none !important;
+        display: block !important;
+      }
+
+      /* Loading */
+      #pautas-atas-app .loading-overlay {
+        position: absolute !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        background: rgba(255, 255, 255, 0.95) !important;
+        z-index: 10 !important;
+        transition: opacity 0.5s ease !important;
+      }
+
+      #pautas-atas-app .loading-overlay.hidden {
+        opacity: 0 !important;
+        pointer-events: none !important;
+      }
+
+      #pautas-atas-app .loading-spinner {
+        width: 48px !important;
+        height: 48px !important;
+        border: 4px solid rgba(13, 110, 253, 0.15) !important;
+        border-top-color: var(--pa-primary) !important;
+        border-radius: 50% !important;
+        animation: paSpin 0.8s linear infinite !important;
+      }
+
+      @keyframes paSpin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      #pautas-atas-app .loading-text {
+        margin-top: 1rem !important;
+        color: var(--pa-text-secondary) !important;
+        font-size: 0.9rem !important;
+        font-weight: 500 !important;
+      }
+
+      /* Badge */
+      #pautas-atas-app .badge-current {
+        background: #198754 !important;
+        color: #ffffff !important;
+        font-size: 0.65rem !important;
+        padding: 0.15rem 0.45rem !important;
+        border-radius: 4px !important;
+        margin-left: 0.35rem !important;
+        vertical-align: middle !important;
+        font-weight: 500 !important;
+        display: inline-block !important;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        #pautas-atas-app .nav-tabs .nav-link {
+          padding: 0.5rem 1rem !important;
+          font-size: 0.85rem !important;
+        }
+
+        #pautas-atas-app .iframe-container iframe {
+          height: 70vh !important;
+        }
+
+        #pautas-atas-app {
+          padding: 1rem !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="pautas-atas-app">
+      <!-- Tabs -->
+      <div class="nav-tabs-wrapper">
+        <ul class="nav nav-tabs" id="yearTabs" role="tablist">
+          <!-- Tabs are generated dynamically by JavaScript -->
+        </ul>
+      </div>
+
+      <!-- Tab Content -->
+      <div class="tab-content-wrapper">
+        <div class="tab-content" id="yearTabContent">
+          <!-- Tab panes are generated dynamically by JavaScript -->
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      (function () {
+        "use strict";
+
+        const BASE_URL = "https://sfi.processolegislativo.com.br/pautas/?ano=";
+        const FIRST_YEAR = 2023;
+        const CURRENT_YEAR = new Date().getFullYear();
+
+        const tabsContainer = document.getElementById("yearTabs");
+        const contentContainer = document.getElementById("yearTabContent");
+
+        // Generate years from current year down to FIRST_YEAR
+        const years = [];
+        for (let y = CURRENT_YEAR; y >= FIRST_YEAR; y--) {
+          years.push(y);
+        }
+
+        // Create tabs and panes
+        years.forEach((year, index) => {
+          const isActive = index === 0;
+          const isCurrent = year === CURRENT_YEAR;
+
+          // Create tab
+          const li = document.createElement("li");
+          li.className = "nav-item";
+          li.setAttribute("role", "presentation");
+
+          const button = document.createElement("button");
+          button.className = `nav-link${isActive ? " active" : ""}`;
+          button.id = `tab-${year}`;
+          button.setAttribute("data-bs-toggle", "tab");
+          button.setAttribute("data-bs-target", `#pane-${year}`);
+          button.setAttribute("type", "button");
+          button.setAttribute("role", "tab");
+          button.setAttribute("aria-controls", `pane-${year}`);
+          button.setAttribute("aria-selected", isActive ? "true" : "false");
+          button.innerHTML =
+            year +
+            (isCurrent ? '<span class="badge-current">Atual</span>' : "");
+
+          li.appendChild(button);
+          tabsContainer.appendChild(li);
+
+          // Create tab pane
+          const pane = document.createElement("div");
+          pane.className = `tab-pane fade${isActive ? " show active" : ""}`;
+          pane.id = `pane-${year}`;
+          pane.setAttribute("role", "tabpanel");
+          pane.setAttribute("aria-labelledby", `tab-${year}`);
+
+          const iframeContainer = document.createElement("div");
+          iframeContainer.className = "iframe-container";
+
+          // Loading overlay
+          const loading = document.createElement("div");
+          loading.className = "loading-overlay";
+          loading.id = `loading-${year}`;
+          loading.innerHTML = `
+                    <div class="loading-spinner"></div>
+                    <div class="loading-text">Carregando dados de ${year}...</div>
+                `;
+
+          // Iframe
+          const iframe = document.createElement("iframe");
+          iframe.id = `iframe-${year}`;
+          iframe.title = `Pautas e Atas ${year}`;
+          iframe.setAttribute("loading", isActive ? "eager" : "lazy");
+
+          // Only load the first (active) iframe immediately
+          if (isActive) {
+            iframe.src = BASE_URL + year;
+          } else {
+            iframe.dataset.src = BASE_URL + year;
+          }
+
+          iframe.addEventListener("load", function () {
+            const overlay = document.getElementById(`loading-${year}`);
+            if (overlay) {
+              overlay.classList.add("hidden");
+              setTimeout(() => overlay.remove(), 500);
+            }
+          });
+
+          iframeContainer.appendChild(loading);
+          iframeContainer.appendChild(iframe);
+          pane.appendChild(iframeContainer);
+          contentContainer.appendChild(pane);
+        });
+
+        // Lazy load iframes when tabs are clicked
+        tabsContainer.addEventListener("shown.bs.tab", function (event) {
+          const targetId = event.target.getAttribute("data-bs-target");
+          const pane = document.querySelector(targetId);
+          if (pane) {
+            const iframe = pane.querySelector("iframe");
+            if (iframe && iframe.dataset.src && !iframe.src) {
+              iframe.src = iframe.dataset.src;
+              delete iframe.dataset.src;
+            }
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
